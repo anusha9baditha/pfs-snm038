@@ -1,0 +1,145 @@
+
+/* Main Container */
+.notes-container {
+    padding: 40px;
+}
+
+/* Header Section */
+.notes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.notes-header h2 {
+    color: #7135d5;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.notes-header p {
+    color: #777;
+    font-size: 15px;
+}
+
+/* Add Note Button */
+.add-btn {
+    background-color: #7135d5;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+.add-btn:hover {
+    background-color: #5925b5;
+}
+
+/* Table Container */
+.notes-table-container {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.08);
+    overflow-x: auto;
+}
+
+/* Table */
+.notes-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.notes-table th {
+    background-color: #7135d5;
+    color: white;
+    padding: 16px;
+    text-align: left;
+}
+
+.notes-table td {
+    padding: 16px;
+    border-bottom: 1px solid #eee;
+    color: #444;
+}
+
+.notes-table tr:hover {
+    background-color: #f8f4ff;
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.action-buttons form {
+    margin: 0;
+}
+
+.view-btn,
+.update-btn,
+.delete-btn {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* View */
+.view-btn {
+    background-color: #eee5ff;
+    color: #7135d5;
+}
+
+/* Update */
+.update-btn {
+    background-color: #dff5e9;
+    color: #16834d;
+}
+
+/* Delete */
+.delete-btn {
+    background-color: #ffe4e7;
+    color: #d12e45;
+}
+
+.view-btn:hover {
+    background-color: #ded0ff;
+}
+
+.update-btn:hover {
+    background-color: #c5ecd5;
+}
+
+.delete-btn:hover {
+    background-color: #ffcbd2;
+}
+
+/* Empty Notes */
+.no-notes {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .notes-container {
+        padding: 20px;
+    }
+
+    .notes-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .action-buttons {
+        flex-wrap: wrap;
+    }
+}

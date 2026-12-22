@@ -1,0 +1,78 @@
+
+{% extends 'dashboard.html' %}
+
+{% block title %}
+<title>View All Notes - NoteManager</title>
+{% endblock %}
+
+{% block addcss %}
+<link rel="stylesheet" href="/static/viewnotes.css">
+{% endblock %}
+
+
+{% block content %}
+
+<div class="notes-container">
+
+    <div class="notes-header">
+        <div>
+            <h2>View All Notes</h2>
+            <p>Manage all your personal notes here.</p>
+        </div>
+
+        <a href="{{ url_for('addnotes') }}" class="add-btn">
+            + Add New Note
+        </a>
+    </div>
+
+    <div class="notes-table-container">
+
+        <table class="notes-table">
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Description</th>
+                    <th>Created At</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% if notes_data %}
+                {% for i in notes_data %}
+                <tr>
+                    <td>{{ i[4] }}</td>
+                    <td>{{ i[1] }}</td>
+                    <td>{{i[2]}}</td>
+                    <td>{{ i[3] }}</td>
+                    <td>
+                        <div class="action-buttons">
+
+                            <a href="{{url_for('viewsinglenote',notesid=i[0])}}"
+                               class="view-btn">View</a>
+
+                            <a href="{{url_for('updatenotes',notesid=i[0])}}"
+                               class="update-btn">Update</a>
+                            <a href="{{url_for('deletenote',notesid=i[0])}}"
+                               class="delete-btn">Delete</a>
+
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+
+        {% else %}
+            <p class="no-notes">No notes available.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}
+

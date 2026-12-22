@@ -1,0 +1,51 @@
+
+{% extends 'dashboard.html' %}
+
+{% block addcss %}
+<link rel="stylesheet" href="/static/viewsinglenote.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="view-note-container">
+
+    <div class="view-note-header">
+        <h2>View Note</h2>
+        <a href="{{ url_for('viewallnotes') }}" class="back-btn">Back to Notes</a>
+    </div>
+
+    <div class="note-details">
+
+        <div class="detail-item">
+            <label>Note ID</label>
+            <p>{{ notes_data[0] }}</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Title</label>
+            <p>{{ notes_data[1] }}</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Description</label>
+            <p>{{ notes_data[2] }}</p>
+        </div>
+
+        <div class="detail-item">
+            <label>Created At</label>
+            <p>{{ notes_data[3] }}</p>
+        </div>
+
+        <div class="note-actions">
+            <a href="#"
+               class="update-btn">Update</a>
+
+            <a href="#"
+               class="back-btn">Back</a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

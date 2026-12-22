@@ -1,0 +1,51 @@
+{% extends 'dashboard.html' %}
+
+{% block title %}
+<title>Add Note - NoteManager</title>
+{% endblock %}
+
+{% block addcss %}
+<link rel="stylesheet" href="/static/addnotes.css">
+{% endblock %}
+
+
+{% block content %}
+{% with messages = get_flashed_messages() %}
+                {% if messages %}                    
+                    {% for message in messages %}
+                        <p style="color:darkorchid;">{{ message }}</p>
+                    {% endfor %}     
+                {% endif %}
+            {% endwith %}
+<div class="add-note-page">
+
+    <div class="note-container">
+
+        <h1>📝 uploade A File</h1>
+
+        <p class="subtitle">
+            store and save your important File.
+        </p>
+
+        <form  method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">File</label>
+                <input type="file" id="title" name="Filedata"
+                        required>
+            </div>
+
+            <button type="submit" class="submit-btn">
+                uploade A File
+            </button>
+
+        </form>
+
+        <a href="/dashboard" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Note Management System</title>
+    <link rel="stylesheet" href="/static/welcome.css"/>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">📝 NoteManager</div>
+        <div>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>
+                Simple <span>Note</span><br>
+                Management System
+            </h1>
+
+            <p>
+                Organize your thoughts, manage your ideas,
+                and keep your important notes in one place.
+            </p>
+
+            <div class="buttons">
+                <a href="/register" class="register">
+                    Register
+                </a>
+
+                <a href="{{url_for('login')}}" class="login">
+                    Login
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            📒✏️
+        </div>
+
+    </section>
+
+    <section class="about" id="about">
+
+        <h2><span>About</span> Our Project</h2>
+
+        <p>
+            Simple Note Management System is a user-friendly
+            application that helps users create, store, view,
+            update, and delete their personal notes easily.
+            It provides a simple and organized way to manage
+            daily tasks and important information.
+        </p>
+
+    </section>
+
+    <section class="features">
+
+        <div>
+            <h3>⚡ Easy to Use</h3>
+            <p>Manage notes effortlessly</p>
+        </div>
+
+        <div>
+            <h3>🔒 Secure & Reliable</h3>
+            <p>Keep your notes safe</p>
+        </div>
+
+        <div>
+            <h3>⭐ Stay Organized</h3>
+            <p>Keep your ideas in order</p>
+        </div>
+
+    </section>
+
+    <div class="cta">
+        Start Managing Your Notes Today!
+    </div>
+
+    <footer>
+        © 2026 Simple Note Management System
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,196 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #faf8ff;
+            color: #333;
+        }
+
+        /* Navbar */
+        nav {
+            background: #7135d5;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: white;
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+        }
+
+        .dropdown > a {
+            cursor: pointer;
+            padding: 10px 0;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: white;
+            min-width: 190px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+            z-index: 1000;
+            overflow: hidden;
+        }
+
+        .dropdown-content a {
+            display: block;
+            color: #7135d5;
+            padding: 12px 16px;
+            font-size: 15px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .dropdown-content a:hover {
+            background: #f0eaff;
+            opacity: 1;
+        }
+
+        /* Show dropdown on hover */
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+
+        /* Search Button */
+        .nav-btn {
+            border: 1px solid white;
+            padding: 9px 18px;
+            border-radius: 20px;
+        }
+
+        /* Logout Button */
+        .logout-btn {
+            background: white;
+            color: #7135d5 !important;
+            padding: 10px 22px;
+            border-radius: 20px;
+        }
+
+        /* Welcome Section */
+        .welcome {
+            padding: 70px 10% 40px;
+            background: linear-gradient(120deg, #ffffff, #f4edff);
+        }
+
+        .welcome h1 {
+            font-size: 40px;
+            color: #7135d5;
+            margin-bottom: 18px;
+        }
+
+        .welcome p {
+            color: #777;
+            font-size: 18px;
+            line-height: 1.8;
+            max-width: 650px;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 55px 10%;
+        }
+
+        .main-content h2 {
+            color: #7135d5;
+            font-size: 28px;
+            margin-bottom: 18px;
+        }
+
+        .main-content p {
+            color: #777;
+            font-size: 17px;
+            line-height: 1.8;
+            max-width: 750px;
+        }
+
+        /* Create Note Button */
+        .add-note {
+            display: inline-block;
+            margin-top: 28px;
+            padding: 13px 28px;
+            background: #7135d5;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .add-note:hover {
+            background: #5925b3;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: #f0eaff;
+            color: #777;
+            margin-top: 100px;
+        }
+
+        /* Responsive Design */
+        @media(max-width: 700px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .dropdown-content {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+
+            .welcome h1 {
+                font-size: 30px;
+            }
+
+            .welcome, .main-content {
+                padding-left: 6%;
+                padding-right: 6%;
+            }
+        }
+

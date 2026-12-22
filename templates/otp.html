@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTP Verification - NoteManager</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #faf8ff;
+            color: #333;
+        }
+
+        nav {
+            background: #7135d5;
+            padding: 20px 9%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav h2 {
+            color: white;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .otp-section {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .otp-content {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .otp-content .icon {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        h1 {
+            color: #7135d5;
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+
+        .description {
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            font-size: 24px;
+            text-align: center;
+            letter-spacing: 12px;
+            border: 2px solid #d8c9f5;
+            border-radius: 8px;
+            outline: none;
+            margin-bottom: 25px;
+        }
+
+        input:focus {
+            border-color: #7135d5;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #7135d5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5925b3;
+        }
+
+        .resend {
+            margin-top: 25px;
+            color: #777;
+        }
+
+        .resend a {
+            color: #7135d5;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: #777;
+            background: #f0eaff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>📝 NoteManager</h2>
+        <a href="index.html">Home</a>
+    </nav>
+
+    <section class="otp-section">
+
+        <div class="otp-content">
+
+            <div class="icon">📩</div>
+
+            <h1>OTP Verification</h1>
+
+            <!-- <p class="description">
+                We have sent a 6-digit verification code
+                to your registered email address.
+                Please enter the code below to verify your account.
+            </p> -->
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}                    
+                    {% for message in messages %}
+                        <p style="color:darkorchid;">{{ message }}</p>
+                    {% endfor %}     
+                {% endif %}
+            {% endwith %}
+
+            <form  method="post">
+
+                <label for="otp">Enter Your OTP</label>
+
+                <input
+                    type="text"
+                    id="otp"
+                    name="otp"
+                    placeholder="------"
+                    maxlength="6"
+                    autocomplete="one-time-code"
+                    required
+                >
+
+                <button type="submit">
+                    Verify OTP
+                </button>
+
+            </form>
+
+            <p class="resend">
+                Didn't receive the code?
+                <a href="#">Resend OTP</a>
+            </p>
+
+        </div>
+
+    </section>
+
+    <footer>
+        © 2026 Simple Note Management System
+    </footer>
+
+</body>
+</html>

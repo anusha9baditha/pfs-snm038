@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    {% block title %} <title>Dashboard - NoteManager</title>{% endblock %}
+    <link rel="stylesheet" href="/static/dashboard.css"/>
+    {% block addcss %}{% endblock %}
+   
+</head>
+ 
+         {% with messages = get_flashed_messages() %}
+                {% if messages %}                    
+                    {% for message in messages %}
+                        <p style="color:darkorchid;">{{ message }}</p>
+                    {% endfor %}     
+                {% endif %}
+            {% endwith %}
+
+<body>
+
+    <!-- Navbar -->
+    <nav>
+
+        <div class="logo">
+            📝 NoteManager
+        </div>
+
+        {{ session.get('user') }}
+
+        <div class="nav-links">
+
+            <!-- Notes Dropdown -->
+            <div class="dropdown">
+                <a href="#">Notes ▼</a>
+
+                <div class="dropdown-content">
+                    <a href="{{url_for('addnotes')}}">Add Notes</a>
+                    <a href="{{url_for('viewallnotes')}}">View All Notes</a>
+                    <a href="{{url_for('getexcel')}}">Excel Data</a>
+                </div>
+            </div>
+
+            <!-- Files Dropdown -->
+            <div class="dropdown">
+                <a href="#">Files ▼</a>
+
+                <div class="dropdown-content">
+                    <a href="{{url_for('uploadfile')}}">Upload File</a>
+                    <a href="{{url_for('viewallfiles')}}">View All Files</a>
+                </div>
+            </div>
+
+            <!-- Search -->
+             <form action="{{url_for('search')}}" method="POST">
+            <input type="text" name="searchdata" class="nav-btn"/>
+                🔍 Search
+            <button>Submit</button>
+            </form>
+            <!-- Logout -->
+            <a href="{{url_for('logout')}}" class="logout-btn">
+                Logout
+            </a>
+
+        </div>
+
+    </nav>
+
+    {% block content %}
+    <!-- Welcome Section -->
+    <section class="welcome">
+
+        <h1>Welcome to Your Dashboard!</h1>
+
+        <p>
+            Organize your thoughts, manage your ideas,
+            and keep your important notes in one place.
+            Your personal workspace is ready!
+        </p>
+
+    </section>
+
+    <!-- Main Content -->
+    <section class="main-content">
+
+        <h2>Your Personal Workspace</h2>
+
+        <p>
+            Stay organized and productive with NoteManager.
+            Create new notes, access your saved files,
+            and quickly find important information whenever
+            you need it.
+        </p>
+
+        <a href="#" class="add-note">
+            + Create New Note
+        </a>
+
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        © 2026 Simple Note Management System. All Rights Reserved.
+    </footer>
+{% endblock %}
+</body>
+</html>
